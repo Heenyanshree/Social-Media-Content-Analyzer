@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media Content Analyzer</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="topbar">
+        <h1>Social Media Content Analyzer</h1>
+        <div class="topbar-actions">
+            <span class="hint">Max <span id="maxMb"></span> MB · Types: <span id="types"></span></span>
+            <button id="themeToggle" title="Toggle theme">🌓</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="upload-area" id="uploadArea">
+            <p>Drag & drop a PDF or Image here or click to select</p>
+            <input type="file" id="fileInput" hidden accept=".pdf,.png,.jpg,.jpeg">
+        </div>
+
+        <div class="file-info" id="fileInfo" style="display: none;">
+            <div class="file-row">
+                <div class="file-meta">
+                    <div><strong>File:</strong> <span id="fileName"></span></div>
+                    <div class="muted"><span id="fileType"></span> · <span id="fileSize"></span></div>
+                </div>
+                <img id="imagePreview" class="thumb" alt="preview" style="display:none;"/>
+            </div>
+            <div id="progressContainer" class="progress" style="display:none;">
+                <div id="progressBar" class="progress-bar" style="width:0%"></div>
+            </div>
+            <div class="actions">
+                <button id="analyzeBtn">Analyze</button>
+                <button id="cancelBtn" class="secondary">Cancel</button>
+                <button id="resetBtn" class="linklike" style="display:none;">Reset</button>
+            </div>
+        </div>
+
+        <div id="loading" class="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Analyzing... please wait.</p>
+        </div>
+
+        <section id="results" class="results" style="display: none;">
+            <div class="results-header">
+                <h2>Analysis Results</h2>
+                <div class="results-actions">
+                    <button id="copyTextBtn" class="secondary">Copy Text</button>
+                    <button id="copyHashtagsBtn" class="secondary">Copy Hashtags</button>
+                    <button id="downloadJsonBtn" class="secondary">Download JSON</button>
+                </div>
+            </div>
+            <div id="quickStats" class="quick-stats"></div>
+            <div class="grid">
+                <div class="card">
+                    <h3>Extracted Text</h3>
+                    <pre id="extractedText"></pre>
+                </div>
+                <div class="card">
+                    <h3>Details</h3>
+                    <div id="analysisResults"></div>
+                </div>
+            </div>
+        </section>
+
+        <div id="error" class="error-message" style="display: none;"></div>
+        <noscript><p class="error-message">Enable JavaScript to use this app.</p></noscript>
+    </main>
+
+    <script>
+        window.APP_CONFIG = {
+            maxUploadMB: {{ max_upload_mb }},
+            allowedExt: {{ allowed_ext|tojson }}
+        };
+    </script>
+    <script src="/static/script.js"></script>
+</body>
+</html>
